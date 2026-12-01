@@ -2,10 +2,13 @@
 # Andrew Arroyos
 # Michael Sena
 # CECS 277 - Lab 11 - Factory Method
+# Description: Loads customer records from a file and lets the user validate
+# and correct email addresses and phone numbers using a FieldProcessor
+# (Factory Method pattern), display the records, and save them to a new file.
 
 import field
 
-def load_record(filename):
+def load_records(filename):
   """
   1. Read in the file contents as a 2D list of strings.
   2. Each row in file is a customer with 3 field:
@@ -15,15 +18,17 @@ def load_record(filename):
   records = []
   with open(filename, "r") as file:
       for line in file:
+          # Remove newline and skip blank lines
           line = line.strip()
           if line:
               records.append(line.split(","))
   return records
   
-def save_record(filename, records):
+def save_records(filename, records):
   """
   1. Write the contents of the 2D list into the file, where each line of the file is a customer in the format "name,email,phone".
   """
+  
   with open(filename, "w") as file:
         for record in records:
             file.write(",".join(record) + "\n")
@@ -40,7 +45,7 @@ def main():
   print("- Customer Data Validator -")
  
   # ---------- Load ----------
-  customers = load_record("customers.txt")
+  customers = load_records("customers.txt")
   print(f"Loaded {len(customers)} records from 'customers.txt'")
  
   # ---------- Menu loop ----------
@@ -88,7 +93,7 @@ def main():
  
     # ---------- 4: Save and quit ----------
     elif choice == "4":
-      save_record("updated_customers.txt", customers)
+      save_records("updated_customers.txt", customers)
       print("Records saved to 'updated_customers.txt'. Goodbye!")
       running = False
  
