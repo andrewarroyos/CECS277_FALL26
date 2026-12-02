@@ -6,10 +6,30 @@ class Task:
     assign the parameters to the attributes
     and set the completion status to False.
     """
-    self.name = name
-    self.date = date
-    self.priority = priority
-    self.completed = False
+    self._name = name
+    self._date = date
+    self._priority = priority
+    self._completed = False
+
+  # function: name getter
+  @property
+  def name(self):
+    return self._name
+
+  # function: date getter
+  @property
+  def date(self):
+    return self._date
+
+  # function: priority getter
+  @property
+  def priority(self):
+    return self._priority
+
+  # function: completed getter
+  @property
+  def completed(self):
+    return self._completed
 
   # function: __str__
   def __str__(self):
@@ -34,4 +54,4 @@ class Task:
     """
     sets the completed attribute to True
     """
-    self.completed = True
+    self._completed = True
