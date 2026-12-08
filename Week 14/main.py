@@ -10,7 +10,10 @@ is currently in.
 The puppy has three possible states: asleep, eating, or playing.
 """
 
+import puppy
+
 def main():
-    return
+    dog_obj = puppy.Puppy("asleep", 0, 0)
+    dog_obj.throw_ball()
 
 main()
