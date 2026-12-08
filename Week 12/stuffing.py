@@ -14,22 +14,26 @@ class Stuffing(PlateDecorator):
         # first food on the plate doesn't need "and" in front of it
         if super().count() == 0:
             return super().description() + " Stuffing"
+        # otherwise join it to the earlier food with "and"
         return super().description() + " and Stuffing"
 
     def area(self):
         """
         Returns the plate's remaining area minus the area of the Stuffing.
         """
+        # Stuffing uses up some of the remaining space
         return super().area() - 18
 
     def weight(self):
         """
         Returns the plate's remaining weight capacity minus the weight of the Stuffing.
         """
+        # Stuffing uses up some of the remaining weight capacity
         return super().weight() - 7
 
     def count(self):
         """
         Returns the plate's item count plus one for the Stuffing.
         """
+        # one more food item on the plate
         return super().count() + 1

@@ -13,6 +13,7 @@ class Plate(abc.ABC):
         """
         Returns a string description of the plate and what is on it.
         """
+        # no code here - each subclass provides its own version
         pass
 
     @abc.abstractmethod
@@ -20,6 +21,7 @@ class Plate(abc.ABC):
         """
         Returns the remaining square inches the plate can hold.
         """
+        # no code here - each subclass provides its own version
         pass
 
     @abc.abstractmethod
@@ -27,6 +29,7 @@ class Plate(abc.ABC):
         """
         Returns the remaining number of ounces the plate can hold.
         """
+        # no code here - each subclass provides its own version
         pass
 
     @abc.abstractmethod
@@ -34,4 +37,5 @@ class Plate(abc.ABC):
         """
         Returns the number of food items the plate is currently holding.
         """
+        # no code here - each subclass provides its own version
         pass

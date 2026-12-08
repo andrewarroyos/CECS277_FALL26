@@ -18,28 +18,33 @@ class PlateDecorator(Plate, abc.ABC):
         Args:
             p (Plate): the plate (or already-decorated plate) to wrap.
         """
+        # keep a reference to the plate this decorator wraps
         self._plate = p
 
     def description(self):
         """
         Returns the description of the wrapped plate.
         """
+        # pass the call along to the wrapped plate
         return self._plate.description()
 
     def area(self):
         """
         Returns the remaining area of the wrapped plate.
         """
+        # pass the call along to the wrapped plate
         return self._plate.area()
 
     def weight(self):
         """
         Returns the remaining weight capacity of the wrapped plate.
         """
+        # pass the call along to the wrapped plate
         return self._plate.weight()
 
     def count(self):
         """
         Returns the number of food items on the wrapped plate.
         """
+        # pass the call along to the wrapped plate
         return self._plate.count()
