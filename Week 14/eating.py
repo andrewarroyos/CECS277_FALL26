@@ -1,6 +1,8 @@
 # eating.py
 
-class Eating():
+import state
+
+class Eating(state.State):
         
     def feed(self, puppy):
         """

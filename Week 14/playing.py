@@ -1,6 +1,8 @@
 # playing.py
 
-class Playing():
+import state
+
+class Playing(state.State):
         
     def feed(self, puppy):
         """

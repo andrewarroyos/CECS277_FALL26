@@ -1,19 +1,36 @@
 # puppy.py
 
-import state
 import asleep
-import playing
-import eating
 
 class Puppy:
+    """
+    _state: state of Puppy -> asleep, playing, or eating
+    _feeds: how many times puppy's been fed
+    _plays: how many times puppy's been played with
+    """
     
-    def __init__(self, state, feeds, plays):
+    def __init__(self):
         """
         initializes the state to the asleep state, and then initializes the number of feeds and plays.
         """
-        self._state = asleep.Asleep
+        self._state = asleep.Asleep()
         self._feeds: int = 0
         self._plays: int = 0
+        
+    @property
+    def feeds(self):
+        """
+        getter for feed attribute
+        """
+        return self._feeds
+    
+    @property
+    def plays(self):
+        """
+        getter for plays attribute
+        """
+        return self._plays
+        
     
     def change_state(self, new_state):
         """
@@ -25,13 +42,13 @@ class Puppy:
         """
         calls the play method for whichever state the puppy is in.
         """
-        self._state.play()
+        return self._state.play(self)
         
     def give_food(self):
         """
         calls the feed method for whichever state the puppy is in.
         """
-        self._state.feed()
+        return self._state.feed(self)
     
     def inc_feeds(self):
         """

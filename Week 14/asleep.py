@@ -1,17 +1,19 @@
 # asleep.py
 
-class Asleep():
+import state
+
+class Asleep(state.State):
         
     def feed(self, puppy):
         """
         feed for "asleep" state.
         """
-        print("The puppy wakes up and comes running to eat.")
+        return "The puppy wakes up and comes running to eat."
         
     
     def play(self, puppy):
         """
         play for "asleep" state.
         """
-        print("The puppy is asleep. It doesn't want to play right now.")
-        
+        return "The puppy is asleep. It doesn't want to play right now."
+     
