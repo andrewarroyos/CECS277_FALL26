@@ -1,13 +1,16 @@
 # asleep.py
 
 import state
+import eating
 
 class Asleep(state.State):
         
     def feed(self, puppy):
         """
-        feed for "asleep" state.
+        feed for "asleep" state. Wakes the puppy, counts the first feed, and moves it to the eating state.
         """
+        puppy.inc_feeds()
+        puppy.change_state(eating.Eating())
         return "The puppy wakes up and comes running to eat."
         
     

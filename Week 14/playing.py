@@ -8,10 +8,12 @@ class Playing(state.State):
         """
         feed for "playing" state.
         """
+        return "The puppy is too busy playing with the ball to eat right now."
     
     def play(self, puppy):
         """
         play for "playing" state.
         """
+        return "You throw the ball again and the puppy excitedly chases it."
         
         
